@@ -10,59 +10,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Breno Ferreira, início"><img src="assets/bflogo(w).png" alt="Marca BF"></a>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
-      <a href="#areas" data-pt="Áreas" data-en="Fields">Áreas</a>
-      <a href="#trabalhos" data-pt="Trabalhos" data-en="Work">Trabalhos</a>
-      <a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
-      <a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+      <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a><a href="#areas" data-pt="Áreas" data-en="Fields">Áreas</a><a href="#trabalhos" data-pt="Trabalhos" data-en="Work">Trabalhos</a><a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a><a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
     </nav>
     <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
   </header>
-
   <main>
     <section class="hero section" id="inicio">
       <div class="hero-copy">
         <p class="eyebrow" data-pt="PORTFÓLIO MULTIDISCIPLINAR · 2026" data-en="MULTIDISCIPLINARY PORTFOLIO · 2026">PORTFÓLIO MULTIDISCIPLINAR · 2026</p>
         <h1 data-pt="Criatividade,<br>estratégia e <span>visão global.</span>" data-en="Creativity,<br>strategy and <span>global vision.</span>">Criatividade,<br>estratégia e <span>visão global.</span></h1>
         <p class="hero-description" data-pt="Conecto design, comunicação, gestão e tecnologia para transformar ideias em projetos. Com interesse em compreender também as relações que conectam pessoas, culturas e mercados." data-en="I connect design, communication, management and technology to turn ideas into projects. I am also interested in understanding the relationships that connect people, cultures and markets.">Conecto design, comunicação, gestão e tecnologia para transformar ideias em projetos. Com interesse em compreender também as relações que conectam pessoas, culturas e mercados.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#trabalhos" data-pt="Ver trabalhos" data-en="View selected work">Ver trabalhos</a>
-          <a class="text-link" href="#sobre" data-pt="Mais sobre mim ↗" data-en="More about me ↗">Mais sobre mim ↗</a>
-        </div>
+        <div class="hero-actions"><a class="button button-primary" href="#trabalhos" data-pt="Ver trabalhos" data-en="View selected work">Ver trabalhos</a><a class="text-link" href="#sobre" data-pt="Mais sobre mim ↗" data-en="More about me ↗">Mais sobre mim ↗</a></div>
       </div>
-      <div class="hero-aside" aria-label="Áreas de interesse">
-        <div class="hero-logo"><img src="assets/bflogo(w).png" alt="Monograma BF"></div>
-        <p data-pt="DESIGN<br>COMUNICAÇÃO<br>GESTÃO<br>VISÃO GLOBAL" data-en="DESIGN<br>COMMUNICATION<br>MANAGEMENT<br>GLOBAL OUTLOOK">DESIGN<br>COMUNICAÇÃO<br>GESTÃO<br>VISÃO GLOBAL</p>
-        <span class="aside-line"></span>
-        <span class="aside-index">01 — 05</span>
-      </div>
+      <div class="hero-aside" aria-label="Áreas de interesse"><div class="hero-logo"><img src="assets/bflogo(w).png" alt="Monograma BF"></div><p data-pt="DESIGN<br>COMUNICAÇÃO<br>GESTÃO<br>VISÃO GLOBAL" data-en="DESIGN<br>COMMUNICATION<br>MANAGEMENT<br>GLOBAL OUTLOOK">DESIGN<br>COMUNICAÇÃO<br>GESTÃO<br>VISÃO GLOBAL</p><span class="aside-line"></span><span class="aside-index">01 — 05</span></div>
       <a class="scroll-cue" href="#sobre"><span></span><span data-pt="ROLE PARA DESCOBRIR" data-en="SCROLL TO DISCOVER">ROLE PARA DESCOBRIR</span></a>
     </section>
-
     <section class="section about-section" id="sobre">
       <div class="section-kicker"><span>01</span><span data-pt="SOBRE MIM" data-en="ABOUT ME">SOBRE MIM</span></div>
       <div class="section-content about-grid">
         <h2 data-pt="Múltiplos interesses. Uma forma integrada de pensar." data-en="Multiple interests. One integrated way of thinking.">Múltiplos interesses. Uma forma integrada de pensar.</h2>
-        <div class="about-text">
-          <p data-pt="Sou uma pessoa multidisciplinar, interessada em conectar criatividade, comunicação, negócios e tecnologia. Gosto de observar como as ideias ganham forma — desde a concepção visual e o planejamento até a organização e a execução de projetos." data-en="I am a multidisciplinary individual interested in connecting creativity, communication, business and technology. I enjoy exploring how ideas take shape — from visual concept and planning to project organization and execution.">Sou uma pessoa multidisciplinar, interessada em conectar criatividade, comunicação, negócios e tecnologia. Gosto de observar como as ideias ganham forma — desde a concepção visual e o planejamento até a organização e a execução de projetos.</p>
-          <p data-pt="Meus projetos e experiências práticas passam por identidade visual, iniciativas digitais, organização de equipes e desenvolvimento de soluções. Também tenho interesse crescente por relações internacionais, geopolítica, economia global e dinâmicas culturais, áreas que pretendo aprofundar na minha formação acadêmica." data-en="My projects and practical experience span visual identity, digital initiatives, team organization and solution development. I am also increasingly interested in international relations, geopolitics, the global economy and cultural dynamics — subjects I intend to explore further through my academic studies.">Meus projetos e experiências práticas passam por identidade visual, iniciativas digitais, organização de equipes e desenvolvimento de soluções. Também tenho interesse crescente por relações internacionais, geopolítica, economia global e dinâmicas culturais, áreas que pretendo aprofundar na minha formação acadêmica.</p>
-          <p class="about-note" data-pt="Este portfólio reúne projetos autorais, experiências práticas e áreas de interesse em desenvolvimento." data-en="This portfolio brings together personal projects, hands-on experience and developing areas of interest.">Este portfólio reúne projetos autorais, experiências práticas e áreas de interesse em desenvolvimento.</p>
-        </div>
+        <div class="about-text"><p data-pt="Sou uma pessoa multidisciplinar, interessada em conectar criatividade, comunicação, negócios e tecnologia. Gosto de observar como as ideias ganham forma — desde a concepção visual e o planejamento até a organização e a execução de projetos." data-en="I am a multidisciplinary individual interested in connecting creativity, communication, business and technology. I enjoy exploring how ideas take shape — from visual concept and planning to project organization and execution.">Sou uma pessoa multidisciplinar, interessada em conectar criatividade, comunicação, negócios e tecnologia. Gosto de observar como as ideias ganham forma — desde a concepção visual e o planejamento até a organização e a execução de projetos.</p><p data-pt="Meus projetos e experiências práticas passam por identidade visual, iniciativas digitais, organização de equipes e desenvolvimento de soluções. Também tenho interesse crescente por relações internacionais, geopolítica, economia global e dinâmicas culturais, áreas que pretendo aprofundar na minha formação acadêmica." data-en="My projects and practical experience span visual identity, digital initiatives, team organization and solution development. I am also increasingly interested in international relations, geopolitics, the global economy and cultural dynamics — subjects I intend to explore further through my academic studies.">Meus projetos e experiências práticas passam por identidade visual, iniciativas digitais, organização de equipes e desenvolvimento de soluções. Também tenho interesse crescente por relações internacionais, geopolítica, economia global e dinâmicas culturais, áreas que pretendo aprofundar na minha formação acadêmica.</p><p class="about-note" data-pt="Este portfólio reúne projetos autorais, experiências práticas e áreas de interesse em desenvolvimento." data-en="This portfolio brings together personal projects, hands-on experience and developing areas of interest.">Este portfólio reúne projetos autorais, experiências práticas e áreas de interesse em desenvolvimento.</p></div>
       </div>
     </section>
-
     <section class="section fields-section" id="areas">
       <div class="section-kicker"><span>02</span><span data-pt="ÁREAS DE INTERESSE" data-en="AREAS OF INTEREST">ÁREAS DE INTERESSE</span></div>
-      <div class="section-heading">
-        <h2 data-pt="Diferentes campos,<br>ideias em comum." data-en="Different fields,<br>connected ideas.">Diferentes campos,<br>ideias em comum.</h2>
-        <p data-pt="Uma abordagem que combina pensamento criativo, visão estratégica e execução." data-en="An approach combining creative thinking, strategic perspective and execution.">Uma abordagem que combina pensamento criativo, visão estratégica e execução.</p>
-      </div>
+      <div class="section-heading"><h2 data-pt="Diferentes campos,<br>ideias em comum." data-en="Different fields,<br>connected ideas.">Diferentes campos,<br>ideias em comum.</h2><p data-pt="Uma abordagem que combina pensamento criativo, visão estratégica e execução." data-en="An approach combining creative thinking, strategic perspective and execution.">Uma abordagem que combina pensamento criativo, visão estratégica e execução.</p></div>
       <div class="fields-grid">
         <article class="field-card"><span>01</span><h3 data-pt="Design & Branding" data-en="Design & Branding">Design & Branding</h3><p data-pt="Identidade visual, conceitos de marca, direção de arte e comunicação visual." data-en="Visual identity, brand concepts, art direction and visual communication.">Identidade visual, conceitos de marca, direção de arte e comunicação visual.</p></article>
         <article class="field-card"><span>02</span><h3 data-pt="Marketing & Comunicação" data-en="Marketing & Communication">Marketing & Comunicação</h3><p data-pt="Conteúdo, estratégia digital, narrativas, tendências e análise de informações." data-en="Content, digital strategy, storytelling, trends and information analysis.">Conteúdo, estratégia digital, narrativas, tendências e análise de informações.</p></article>
@@ -71,57 +51,29 @@
         <article class="field-card field-card-wide"><span>05</span><h3 data-pt="Relações Internacionais" data-en="International Relations">Relações Internacionais</h3><p data-pt="Interesse acadêmico em geopolítica, economia internacional, cultura, diplomacia e cooperação entre sociedades." data-en="Academic interest in geopolitics, international economics, culture, diplomacy and cooperation between societies.">Interesse acadêmico em geopolítica, economia internacional, cultura, diplomacia e cooperação entre sociedades.</p><small data-pt="INTERESSE ACADÊMICO · FORMAÇÃO EM DESENVOLVIMENTO" data-en="ACADEMIC INTEREST · STUDIES AHEAD">INTERESSE ACADÊMICO · FORMAÇÃO EM DESENVOLVIMENTO</small></article>
       </div>
     </section>
-
     <section class="section work-section" id="trabalhos">
       <div class="section-kicker"><span>03</span><span data-pt="DESIGN & COMUNICAÇÃO" data-en="DESIGN & COMMUNICATION">DESIGN & COMUNICAÇÃO</span></div>
-      <div class="section-heading">
-        <h2 data-pt="Ideias que ganham forma." data-en="Ideas taking shape.">Ideias que ganham forma.</h2>
-        <p data-pt="Uma seleção de frentes criativas presentes nos meus projetos." data-en="A selection of creative work across my projects.">Uma seleção de frentes criativas presentes nos meus projetos.</p>
-      </div>
+      <div class="section-heading"><h2 data-pt="Ideias que ganham forma." data-en="Ideas taking shape.">Ideias que ganham forma.</h2><p data-pt="Uma seleção de frentes criativas presentes nos meus projetos." data-en="A selection of creative work across my projects.">Uma seleção de frentes criativas presentes nos meus projetos.</p></div>
       <div class="work-grid">
         <article class="work-card work-branding"><div class="work-art"><span class="art-monogram">BF<span>.</span></span><span class="art-caption">IDENTIDADE / CONCEITO</span></div><div class="work-meta"><span data-pt="01 — IDENTIDADE VISUAL" data-en="01 — VISUAL IDENTITY">01 — IDENTIDADE VISUAL</span><h3 data-pt="Branding & Identidade" data-en="Branding & Identity">Branding & Identidade</h3><p data-pt="Conceitos de marca, símbolos, paletas cromáticas e sistemas visuais." data-en="Brand concepts, symbols, color palettes and visual systems.">Conceitos de marca, símbolos, paletas cromáticas e sistemas visuais.</p></div></article>
         <article class="work-card work-graphic"><div class="work-art"><span class="art-type">Aa</span><span class="art-caption">COMPOSIÇÃO / TIPOGRAFIA</span></div><div class="work-meta"><span data-pt="02 — DESIGN GRÁFICO" data-en="02 — GRAPHIC DESIGN">02 — DESIGN GRÁFICO</span><h3 data-pt="Peças & Composições" data-en="Graphics & Layouts">Peças & Composições</h3><p data-pt="Materiais gráficos, peças digitais, layouts e experimentações visuais." data-en="Graphic materials, digital assets, layouts and visual experiments.">Materiais gráficos, peças digitais, layouts e experimentações visuais.</p></div></article>
         <article class="work-card work-apparel"><div class="work-art"><span class="shirt-word">FORMA<br>EM<br>MOVIMENTO</span><span class="art-caption">VESTUÁRIO / APLICAÇÃO</span></div><div class="work-meta"><span data-pt="03 — DESIGN APLICADO" data-en="03 — APPLIED DESIGN">03 — DESIGN APLICADO</span><h3 data-pt="Estampas & Vestuário" data-en="Apparel & Graphics">Estampas & Vestuário</h3><p data-pt="Estampas, camisetas e aplicações gráficas em produtos e materiais." data-en="Prints, T-shirts and graphic applications across products and materials.">Estampas, camisetas e aplicações gráficas em produtos e materiais.</p></div></article>
       </div>
       <p class="work-disclaimer" data-pt="As composições acima são estudos gráficos de apresentação, não reproduções de trabalhos entregues. As peças autorais serão adicionadas à galeria conforme selecionarmos os arquivos finais." data-en="The visuals above are portfolio presentation studies, not reproductions of completed client work. Original pieces will be added to the gallery as we select the final files.">As composições acima são estudos gráficos de apresentação, não reproduções de trabalhos entregues. As peças autorais serão adicionadas à galeria conforme selecionarmos os arquivos finais.</p>
+      <div class="portfolio-gallery-wrap"><div class="gallery-heading"><h3 data-pt="Galeria de trabalhos" data-en="Selected work">Galeria de trabalhos</h3><p data-pt="Projetos e peças publicados." data-en="Published projects and creative work.">Projetos e peças publicados.</p></div><div id="portfolio-gallery" class="portfolio-gallery" aria-live="polite"><p class="gallery-loading" data-pt="Carregando trabalhos..." data-en="Loading work...">Carregando trabalhos...</p></div></div>
     </section>
-
     <section class="section projects-section" id="projetos">
       <div class="section-kicker"><span>04</span><span data-pt="PROJETOS" data-en="PROJECTS">PROJETOS</span></div>
-      <div class="section-heading">
-        <h2 data-pt="Planejamento que vira prática." data-en="Turning plans into practice.">Planejamento que vira prática.</h2>
-        <p data-pt="Iniciativas digitais e organizacionais." data-en="Digital and organizational initiatives.">Iniciativas digitais e organizacionais.</p>
-      </div>
+      <div class="section-heading"><h2 data-pt="Planejamento que vira prática." data-en="Turning plans into practice.">Planejamento que vira prática.</h2><p data-pt="Iniciativas digitais e organizacionais." data-en="Digital and organizational initiatives.">Iniciativas digitais e organizacionais.</p></div>
       <div class="project-list">
         <article class="project-card"><div class="project-number">01 / DIGITAL PLATFORM</div><div class="project-main"><h3>Organização Litúrgica PNSD</h3><p data-pt="Plataforma para organizar celebrações, escalas, equipes e informações litúrgicas, com diferentes níveis de acesso e gestão de usuários. Um projeto que reúne planejamento de processos, experiência digital e organização comunitária." data-en="A platform to organize celebrations, schedules, teams and liturgical information, with role-based access and user management. A project combining process planning, digital experience and community organization.">Plataforma para organizar celebrações, escalas, equipes e informações litúrgicas, com diferentes níveis de acesso e gestão de usuários. Um projeto que reúne planejamento de processos, experiência digital e organização comunitária.</p><div class="tags"><span>Gestão de projetos</span><span>Produto digital</span><span>Supabase</span></div></div><span class="project-status" data-pt="Em evolução" data-en="In progress">Em evolução</span></article>
         <article class="project-card"><div class="project-number">02 / DATA & AUTOMATION</div><div class="project-main"><h3>FC26 Career Mode Tracker</h3><p data-pt="Ferramenta experimental para coletar e organizar dados do modo carreira, acompanhar jogadores e registrar acontecimentos ao longo de uma temporada." data-en="An experimental tool to collect and organize career mode data, track players and record events throughout a season.">Ferramenta experimental para coletar e organizar dados do modo carreira, acompanhar jogadores e registrar acontecimentos ao longo de uma temporada.</p><div class="tags"><span>Dados</span><span>Automação</span><span>TypeScript</span></div></div><span class="project-status" data-pt="Em desenvolvimento" data-en="In development">Em desenvolvimento</span></article>
         <article class="project-card"><div class="project-number">03 / EVENT EXPERIENCE</div><div class="project-main"><h3>18toudobreno</h3><p data-pt="Site de confirmação de presença para evento, com formulário RSVP e painel administrativo para acompanhar as respostas." data-en="An event RSVP website with a guest confirmation form and an admin dashboard to manage responses.">Site de confirmação de presença para evento, com formulário RSVP e painel administrativo para acompanhar as respostas.</p><div class="tags"><span>Experiência digital</span><span>Organização</span><span>Supabase</span></div></div><span class="project-status" data-pt="Projeto desenvolvido" data-en="Completed project">Projeto desenvolvido</span></article>
       </div>
     </section>
-
-    <section class="section skills-section" id="competencias">
-      <div class="section-kicker"><span>05</span><span data-pt="FERRAMENTAS & COMPETÊNCIAS" data-en="TOOLS & SKILLS">FERRAMENTAS & COMPETÊNCIAS</span></div>
-      <div class="skills-grid">
-        <h2 data-pt="Pensar, conectar<br>e realizar." data-en="Think, connect<br>and deliver.">Pensar, conectar<br>e realizar.</h2>
-        <div class="skill-groups">
-          <div class="skill-group"><span data-pt="CRIATIVIDADE & COMUNICAÇÃO" data-en="CREATIVITY & COMMUNICATION">CRIATIVIDADE & COMUNICAÇÃO</span><p data-pt="Identidade visual · Design gráfico · Direção de arte · Comunicação digital" data-en="Visual identity · Graphic design · Art direction · Digital communication">Identidade visual · Design gráfico · Direção de arte · Comunicação digital</p></div>
-          <div class="skill-group"><span data-pt="GESTÃO & ORGANIZAÇÃO" data-en="MANAGEMENT & ORGANIZATION">GESTÃO & ORGANIZAÇÃO</span><p data-pt="Planejamento · Organização de projetos · Coordenação de equipes · Processos" data-en="Planning · Project organization · Team coordination · Processes">Planejamento · Organização de projetos · Coordenação de equipes · Processos</p></div>
-          <div class="skill-group"><span data-pt="TECNOLOGIA" data-en="TECHNOLOGY">TECNOLOGIA</span><p>GitHub · Supabase · Vercel · Ferramentas web · Automação</p></div>
-          <div class="skill-group"><span data-pt="PERSPECTIVA GLOBAL" data-en="GLOBAL PERSPECTIVE">PERSPECTIVA GLOBAL</span><p data-pt="Interesse em geopolítica · Economia internacional · Cultura · Relações internacionais" data-en="Interest in geopolitics · International economics · Culture · International relations">Interesse em geopolítica · Economia internacional · Cultura · Relações internacionais</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contato">
-      <div class="section-kicker"><span>06</span><span data-pt="CONTATO" data-en="CONTACT">CONTATO</span></div>
-      <div class="contact-content">
-        <p class="eyebrow" data-pt="VAMOS CONVERSAR" data-en="LET'S CONNECT">VAMOS CONVERSAR</p>
-        <h2 data-pt="Boas ideias começam<br>com conexões." data-en="Good ideas begin<br>with connections.">Boas ideias começam<br>com conexões.</h2>
-        <a class="button button-light" href="https://github.com/021ferreira" target="_blank" rel="noreferrer">GitHub ↗</a>
-      </div>
-    </section>
+    <section class="section skills-section" id="competencias"><div class="section-kicker"><span>05</span><span data-pt="FERRAMENTAS & COMPETÊNCIAS" data-en="TOOLS & SKILLS">FERRAMENTAS & COMPETÊNCIAS</span></div><div class="skills-grid"><h2 data-pt="Pensar, conectar<br>e realizar." data-en="Think, connect<br>and deliver.">Pensar, conectar<br>e realizar.</h2><div class="skill-groups"><div class="skill-group"><span data-pt="CRIATIVIDADE & COMUNICAÇÃO" data-en="CREATIVITY & COMMUNICATION">CRIATIVIDADE & COMUNICAÇÃO</span><p data-pt="Identidade visual · Design gráfico · Direção de arte · Comunicação digital" data-en="Visual identity · Graphic design · Art direction · Digital communication">Identidade visual · Design gráfico · Direção de arte · Comunicação digital</p></div><div class="skill-group"><span data-pt="GESTÃO & ORGANIZAÇÃO" data-en="MANAGEMENT & ORGANIZATION">GESTÃO & ORGANIZAÇÃO</span><p data-pt="Planejamento · Organização de projetos · Coordenação de equipes · Processos" data-en="Planning · Project organization · Team coordination · Processes">Planejamento · Organização de projetos · Coordenação de equipes · Processos</p></div><div class="skill-group"><span data-pt="TECNOLOGIA" data-en="TECHNOLOGY">TECNOLOGIA</span><p>GitHub · Supabase · Vercel · Ferramentas web · Automação</p></div><div class="skill-group"><span data-pt="PERSPECTIVA GLOBAL" data-en="GLOBAL PERSPECTIVE">PERSPECTIVA GLOBAL</span><p data-pt="Interesse em geopolítica · Economia internacional · Cultura · Relações internacionais" data-en="Interest in geopolitics · International economics · Culture · International relations">Interesse em geopolítica · Economia internacional · Cultura · Relações internacionais</p></div></div></div></section>
+    <section class="section contact-section" id="contato"><div class="section-kicker"><span>06</span><span data-pt="CONTATO" data-en="CONTACT">CONTATO</span></div><div class="contact-content"><p class="eyebrow" data-pt="VAMOS CONVERSAR" data-en="LET'S CONNECT">VAMOS CONVERSAR</p><h2 data-pt="Boas ideias começam<br>com conexões." data-en="Good ideas begin<br>with connections.">Boas ideias começam<br>com conexões.</h2><a class="button button-light" href="https://github.com/021ferreira" target="_blank" rel="noreferrer">GitHub ↗</a></div></section>
   </main>
-
-  <footer class="site-footer"><a class="brand" href="#inicio" aria-label="Voltar ao início"><img src="assets/bf-logo-white.png" alt="Marca BF"></a><span>© <span id="year"></span> Breno Ferreira</span><a href="#inicio" data-pt="Voltar ao topo ↑" data-en="Back to top ↑">Voltar ao topo ↑</a></footer>
+  <footer class="site-footer"><a class="brand" href="#inicio" aria-label="Voltar ao início"><img src="assets/bf-logo-white.png" alt="Marca BF"></a><span>© <span id="year"></span> Breno Ferreira</span><a href="#inicio" data-pt="Voltar ao topo ↑" data-en="Back to top ↑">Voltar ao topo ↑</a><a class="admin-footer-link" href="admin/">Área administrativa</a></footer>
 </body>
 </html>
