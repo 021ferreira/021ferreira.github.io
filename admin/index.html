@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c30">
+  <title>Administração — Breno Ferreira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <a class="brand" href="../" aria-label="Voltar ao portfólio"><img src="../assets/bflogo(w).png" alt="Marca BF"></a>
+    <a class="admin-back" href="../">← Voltar ao portfólio</a>
+  </header>
+  <main class="admin-main">
+    <div class="admin-heading">
+      <p class="eyebrow">PAINEL PRIVADO</p>
+      <h1>Gerenciar portfólio<span>.</span></h1>
+      <p>Cadastre, edite e publique seus trabalhos.</p>
+    </div>
+
+    <section class="admin-panel" id="login-panel">
+      <h2>Acesso administrativo</h2>
+      <p>Entre com a conta autorizada para este portfólio.</p>
+      <form id="login-form">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">Entrar</button>
+        <p class="form-message" id="login-message" role="status"></p>
+      </form>
+    </section>
+
+    <div id="dashboard" hidden>
+      <div class="admin-toolbar">
+        <p id="session-label">Sessão administrativa</p>
+        <button class="admin-logout" id="logout-button" type="button">Sair</button>
+      </div>
+      <section class="admin-panel">
+        <div class="admin-panel-heading">
+          <div><p class="eyebrow">CONTEÚDO</p><h2 id="form-title">Adicionar trabalho</h2></div>
+          <button class="admin-reset" id="reset-button" type="button">Limpar formulário</button>
+        </div>
+        <form id="item-form">
+          <input id="item-id" type="hidden">
+          <label for="item-title">Título</label>
+          <input id="item-title" type="text" maxlength="100" required placeholder="Ex.: Identidade visual — Projeto X">
+          <label for="item-description">Descrição</label>
+          <textarea id="item-description" rows="4" maxlength="1200" placeholder="Conte um pouco sobre o trabalho..."></textarea>
+          <div class="admin-form-grid">
+            <div><label for="item-category">Categoria</label><select id="item-category"><option>Design & Branding</option><option>Design gráfico</option><option>Comunicação</option><option>Marketing</option><option>Gestão & Projetos</option><option>Tecnologia</option><option>Relações Internacionais</option><option>Outro</option></select></div>
+            <div><label for="item-order">Ordem de exibição</label><input id="item-order" type="number" value="0" min="0" step="1"></div>
+          </div>
+          <label for="item-url">Link do trabalho (opcional)</label>
+          <input id="item-url" type="url" placeholder="https://...">
+          <label for="item-image">Imagem de apresentação</label>
+          <input id="item-image" type="file" accept="image/png,image/jpeg,image/webp">
+          <small class="admin-hint">PNG, JPG ou WebP · até 10 MB. Se estiver editando, deixe vazio para manter a imagem atual.</small>
+          <label class="publish-option"><input id="item-published" type="checkbox" checked> Publicar imediatamente após salvar</label>
+          <div class="admin-actions"><button class="button button-primary" id="save-button" type="submit">Salvar trabalho</button><p class="form-message" id="save-message" role="status"></p></div>
+        </form>
+      </section>
+      <section class="admin-panel admin-list-panel">
+        <div class="admin-panel-heading"><div><p class="eyebrow">BIBLIOTECA</p><h2>Trabalhos cadastrados</h2></div><button class="admin-reset" id="refresh-button" type="button">Atualizar</button></div>
+        <div id="items-list" class="admin-items-list"><p>Carregando...</p></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span>© <span id="year"></span> Breno Ferreira</span><a href="../">Voltar ao site ↑</a></footer>
+</body>
+</html>
