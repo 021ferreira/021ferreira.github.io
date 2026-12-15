@@ -1,11 +1,19 @@
-# Breno Ferreira — Portfolio
+# Breno Ferreira — Portfólio
 
-Personal portfolio website, built with HTML, CSS and JavaScript and published with GitHub Pages.
+Portfólio multidisciplinar em português e inglês, publicado com GitHub Pages.
 
-## Local preview
+## Áreas apresentadas
+- Design, branding e comunicação visual
+- Marketing e comunicação
+- Gestão e desenvolvimento de projetos
+- Tecnologia e inovação
+- Relações Internacionais como área de interesse acadêmico
 
-Open `index.html` in a browser.
+## Tecnologias
+HTML, CSS e JavaScript.
 
-## Languages
+## Visualização local
+Abra o arquivo `index.html` no navegador.
 
-Portuguese and English, with a language switch in the header.
+## Publicação
+O site é publicado pelo GitHub Pages em https://021ferreira.github.io.
