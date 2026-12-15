@@ -33,3 +33,8 @@
 .work-disclaimer{font-size:10px;line-height:1.7;color:#858c94;margin:18px 0 0;max-width:780px}
 .about-note{padding-left:16px;border-left:2px solid var(--gold);font-size:12px!important;color:#7a8189}
 @media(max-width:760px){.fields-grid{grid-template-columns:1fr}.field-card-wide{grid-column:auto}.work-grid{grid-template-columns:1fr}.work-art{height:220px}.field-card{min-height:175px}.field-card h3{margin-top:20px}}
+
+
+/* BF brand mark */
+.brand{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px}.brand img{display:block;width:100%;height:100%;object-fit:contain}.hero-logo{width:150px;height:150px;display:flex;align-items:center;justify-content:center}.hero-logo img{display:block;width:100%;height:100%;object-fit:contain}.hero-aside{border-left:0;padding-left:0;justify-self:end;width:190px}.hero-aside p{margin-top:25px}
+@media(max-width:760px){.hero-logo{width:112px;height:112px}.hero-aside{display:none}}
