@@ -85,3 +85,8 @@
 .file-modal-footer a[hidden]{display:none}
 body.modal-open{overflow:hidden}
 @media(max-width:650px){.file-modal{padding:8px}.file-modal-panel{height:94vh;border-radius:5px}.file-modal-header{padding:11px 14px}.file-modal-footer{padding:10px 14px}}
+
+/* Separação visual entre trabalhos e projetos */
+.project-card-link{color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+.project-card-link:hover{background:#fafaf8;border-color:var(--gold)}
+.project-card-link .project-status{font-weight:700;color:#8a7044}
