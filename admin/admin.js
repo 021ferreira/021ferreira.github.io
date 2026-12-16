@@ -23,12 +23,13 @@ function resetForm() {
   itemForm.reset();
   $("item-id").value = "";
   $("item-order").value = "0";
+  $("item-type").value = "work";
   $("item-published").checked = true;
   $("item-show-url").checked = false;
   $("item-url-field").hidden = true;
   $("item-url").value = "";
-  $("form-title").textContent = "Adicionar trabalho";
-  $("save-button").textContent = "Salvar trabalho";
+  $("form-title").textContent = "Adicionar conteúdo";
+  $("save-button").textContent = "Salvar conteúdo";
   $("resource-manager").hidden = true;
   message("save-message", "");
 }
@@ -39,7 +40,7 @@ async function showDashboard(user) {
   await loadItems();
 }
 async function loadItems() {
-  $("items-list").innerHTML = "<p>Carregando trabalhos...</p>";
+  $("items-list").innerHTML = "<p>Carregando conteúdos...</p>";
   const { data, error } = await supabaseClient.from("portfolio_items").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false });
   if (error) {
     $("items-list").textContent = "Não foi possível carregar os trabalhos: " + error.message;
@@ -60,7 +61,11 @@ async function loadItems() {
     const title = document.createElement("h3");
     title.textContent = item.title;
     const desc = document.createElement("p");
+    const typeLabel = document.createElement("span");
+    typeLabel.className = "admin-item-type";
+    typeLabel.textContent = item.item_type === "project" ? "PROJETO" : "TRABALHO";
     desc.textContent = item.category + (item.description ? " · " + item.description : "");
+    info.append(typeLabel);
     const status = document.createElement("span");
     status.className = "item-status" + (item.published ? " is-published" : "");
     status.textContent = item.published ? "Publicado" : "Rascunho";
@@ -87,13 +92,14 @@ function editItem(id) {
   $("item-id").value = item.id;
   $("item-title").value = item.title;
   $("item-description").value = item.description || "";
-  $("item-category").value = item.category || "Projeto";
+  $("item-category").value = item.category || "Outro";
+  $("item-type").value = item.item_type || "work";
   $("item-order").value = item.sort_order ?? 0;
   $("item-url").value = item.external_url || "";
   $("item-show-url").checked = Boolean(item.external_url);
   $("item-url-field").hidden = !item.external_url;
   $("item-published").checked = item.published;
-  $("form-title").textContent = "Editar trabalho";
+  $("form-title").textContent = item.item_type === "project" ? "Editar projeto" : "Editar trabalho";
   $("save-button").textContent = "Salvar alterações";
   $("resource-manager").hidden = false;
   $("resource-project-label").textContent = item.title;
@@ -239,6 +245,7 @@ itemForm.addEventListener("submit", async (event) => {
     }
     const record = {
       title: $("item-title").value.trim(),
+      item_type: $("item-type").value,
       description: $("item-description").value.trim(),
       category: $("item-category").value,
       image_path: imagePath,
@@ -253,10 +260,10 @@ itemForm.addEventListener("submit", async (event) => {
     if (file && existing?.image_path && existing.image_path !== imagePath) await supabaseClient.storage.from(bucket).remove([existing.image_path]);
     $("item-id").value = result.data.id;
     $("resource-manager").hidden = false;
-    $("resource-project-label").textContent = result.data.title;
-    $("form-title").textContent = "Editar trabalho";
+    $("resource-project-label").textContent = (result.data.item_type === "project" ? "Projeto: " : "Trabalho: ") + result.data.title;
+    $("form-title").textContent = $("item-type").value === "project" ? "Editar projeto" : "Editar trabalho";
     $("save-button").textContent = "Salvar alterações";
-    message("save-message", "Trabalho salvo. Agora você pode adicionar arquivos e links.");
+    message("save-message", "Conteúdo salvo. Agora você pode adicionar arquivos e links.");
     await loadItems();
     await loadResources();
   } catch (error) {
