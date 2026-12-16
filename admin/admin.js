@@ -24,6 +24,9 @@ function resetForm() {
   $("item-id").value = "";
   $("item-order").value = "0";
   $("item-published").checked = true;
+  $("item-show-url").checked = false;
+  $("item-url-field").hidden = true;
+  $("item-url").value = "";
   $("form-title").textContent = "Adicionar trabalho";
   $("save-button").textContent = "Salvar trabalho";
   $("resource-manager").hidden = true;
@@ -87,6 +90,8 @@ function editItem(id) {
   $("item-category").value = item.category || "Projeto";
   $("item-order").value = item.sort_order ?? 0;
   $("item-url").value = item.external_url || "";
+  $("item-show-url").checked = Boolean(item.external_url);
+  $("item-url-field").hidden = !item.external_url;
   $("item-published").checked = item.published;
   $("form-title").textContent = "Editar trabalho";
   $("save-button").textContent = "Salvar alterações";
@@ -224,12 +229,20 @@ itemForm.addEventListener("submit", async (event) => {
       if (uploadError) throw uploadError;
       imagePath = path;
     }
+    const showProjectLink = $("item-show-url").checked;
+    const projectUrl = $("item-url").value.trim();
+    if (showProjectLink && !projectUrl) throw new Error("Adicione o endereço do projeto ou desmarque a opção “Visitar projeto”.");
+    if (showProjectLink) {
+      let parsedUrl;
+      try { parsedUrl = new URL(projectUrl); } catch { throw new Error("Informe um link válido para “Visitar projeto”."); }
+      if (!["http:", "https:"].includes(parsedUrl.protocol)) throw new Error("O link deve começar com http:// ou https://.");
+    }
     const record = {
       title: $("item-title").value.trim(),
       description: $("item-description").value.trim(),
       category: $("item-category").value,
       image_path: imagePath,
-      external_url: $("item-url").value.trim() || null,
+      external_url: showProjectLink ? new URL(projectUrl).href : null,
       sort_order: Number($("item-order").value) || 0,
       published: $("item-published").checked
     };
@@ -326,3 +339,8 @@ $("year").textContent = new Date().getFullYear();
   if (!error && allowed === true) await showDashboard(session.user);
   else await supabaseClient.auth.signOut();
 })();
+
+$("item-show-url").addEventListener("change", () => {
+  $("item-url-field").hidden = !$("item-show-url").checked;
+  if (!$("item-show-url").checked) $("item-url").value = "";
+});
