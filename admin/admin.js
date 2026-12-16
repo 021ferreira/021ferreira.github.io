@@ -48,7 +48,7 @@ async function loadItems() {
   }
   currentItems = data || [];
   if (!currentItems.length) {
-    $("items-list").innerHTML = '<p class="admin-empty">Nenhum trabalho cadastrado ainda. Use o formulário acima para adicionar o primeiro.</p>';
+    $("items-list").innerHTML = '<p class="admin-empty">Nenhum conteúdo cadastrado ainda. Use o formulário acima para adicionar o primeiro.</p>';
     return;
   }
   $("items-list").replaceChildren(...currentItems.map((item) => {
@@ -102,7 +102,7 @@ function editItem(id) {
   $("form-title").textContent = item.item_type === "project" ? "Editar projeto" : "Editar trabalho";
   $("save-button").textContent = "Salvar alterações";
   $("resource-manager").hidden = false;
-  $("resource-project-label").textContent = item.title;
+  $("resource-project-label").textContent = (item.item_type === "project" ? "Projeto: " : "Trabalho: ") + item.title;
   message("save-message", "Imagem de capa atual mantida se nenhum novo arquivo for selecionado.");
   loadResources();
   window.scrollTo({ top: itemForm.getBoundingClientRect().top + window.scrollY - 30, behavior: "smooth" });
