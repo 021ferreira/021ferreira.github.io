@@ -74,12 +74,12 @@
           <input id="item-image" type="file" accept="image/png,image/jpeg,image/webp">
           <small class="admin-hint">PNG, JPG ou WebP · até 10 MB. Se estiver editando, deixe vazio para manter a imagem atual.</small>
           <label class="publish-option"><input id="item-published" type="checkbox" checked> Publicar imediatamente após salvar</label>
-          <div class="admin-actions"><button class="button button-primary" id="save-button" type="submit">Salvar trabalho</button><p class="form-message" id="save-message" role="status"></p></div>
+          <div class="admin-actions"><button class="button button-primary" id="save-button" type="submit">Salvar conteúdo</button><p class="form-message" id="save-message" role="status"></p></div>
         </form>
       </section>
       <section class="admin-panel resource-manager" id="resource-manager" hidden>
-        <div class="admin-panel-heading"><div><p class="eyebrow">MATERIAIS DO PROJETO</p><h2>Arquivos e links</h2></div><span class="resource-project-label" id="resource-project-label"></span></div>
-        <p>Adicione imagens, PDFs e links relacionados a este trabalho. Os arquivos aceitos têm limite de 25 MB.</p>
+        <div class="admin-panel-heading"><div><p class="eyebrow">MATERIAIS DO CONTEÚDO</p><h2>Arquivos e links</h2></div><span class="resource-project-label" id="resource-project-label"></span></div>
+        <p>Adicione imagens, PDFs e links relacionados a este conteúdo. Os arquivos aceitos têm limite de 25 MB.</p>
         <form id="resource-file-form">
           <label for="resource-files">Imagens e documentos (PNG, JPG, WebP ou PDF)</label>
           <input id="resource-files" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple required>
@@ -96,7 +96,7 @@
           <p class="form-message" id="resource-link-message" role="status"></p>
         </form>
         <div class="resource-list-heading"><h3>Materiais adicionados</h3><button class="admin-reset" id="resource-refresh" type="button">Atualizar</button></div>
-        <div id="resource-list" class="resource-list"><p class="admin-empty">Salve um trabalho para gerenciar os materiais.</p></div>
+        <div id="resource-list" class="resource-list"><p class="admin-empty">Salve um conteúdo para gerenciar os materiais.</p></div>
       </section>
       <section class="admin-panel admin-list-panel">
         <div class="admin-panel-heading"><div><p class="eyebrow">BIBLIOTECA</p><h2>Conteúdos cadastrados</h2></div><button class="admin-reset" id="refresh-button" type="button">Atualizar</button></div>
