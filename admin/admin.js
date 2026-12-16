@@ -1,6 +1,6 @@
 const { createClient } = window.supabase;
 const cfg = window.PORTFOLIO_SUPABASE_CONFIG;
-const supabase = createClient(cfg.url, cfg.publishableKey);
+const supabaseClient = createClient(cfg.url, cfg.publishableKey);
 const bucket = "portfolio-media";
 const $ = (id) => document.getElementById(id);
 const loginPanel = $("login-panel");
@@ -12,7 +12,7 @@ let currentItems = [];
 function message(id, text) { $(id).textContent = text || ""; }
 function imageUrl(path) {
   if (!path) return "";
-  return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  return supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 function resetForm() {
   itemForm.reset();
@@ -31,7 +31,7 @@ async function showDashboard(user) {
 }
 async function loadItems() {
   $("items-list").innerHTML = "<p>Carregando trabalhos...</p>";
-  const { data, error } = await supabase.from("portfolio_items").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false });
+  const { data, error } = await supabaseClient.from("portfolio_items").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false });
   if (error) {
     $("items-list").textContent = "Não foi possível carregar os trabalhos: " + error.message;
     return;
@@ -88,28 +88,28 @@ function editItem(id) {
   window.scrollTo({ top: itemForm.getBoundingClientRect().top + window.scrollY - 30, behavior: "smooth" });
 }
 async function togglePublished(item) {
-  const { error } = await supabase.from("portfolio_items").update({ published: !item.published }).eq("id", item.id);
+  const { error } = await supabaseClient.from("portfolio_items").update({ published: !item.published }).eq("id", item.id);
   if (error) alert("Não foi possível atualizar: " + error.message);
   else await loadItems();
 }
 async function deleteItem(item) {
   if (!confirm("Excluir o trabalho “" + item.title + "”?")) return;
-  const { error } = await supabase.from("portfolio_items").delete().eq("id", item.id);
+  const { error } = await supabaseClient.from("portfolio_items").delete().eq("id", item.id);
   if (error) { alert("Não foi possível excluir: " + error.message); return; }
-  if (item.image_path) await supabase.storage.from(bucket).remove([item.image_path]);
+  if (item.image_path) await supabaseClient.storage.from(bucket).remove([item.image_path]);
   await loadItems();
 }
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   message("login-message", "Verificando acesso...");
-  const { data, error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: $("email").value.trim(),
     password: $("password").value
   });
   if (error) { message("login-message", "Não foi possível entrar. Confira os dados e se a conta foi autorizada."); return; }
-  const { data: allowed, error: accessError } = await supabase.rpc("is_portfolio_admin");
+  const { data: allowed, error: accessError } = await supabaseClient.rpc("is_portfolio_admin");
   if (accessError || allowed !== true) {
-    await supabase.auth.signOut();
+    await supabaseClient.auth.signOut();
     message("login-message", "Esta conta ainda não tem permissão administrativa.");
     return;
   }
@@ -131,7 +131,7 @@ itemForm.addEventListener("submit", async (event) => {
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Formato não permitido. Use PNG, JPG ou WebP.");
       const safeName = file.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9._-]/g, "-");
       const path = Date.now() + "-" + safeName;
-      const { error: uploadError } = await supabase.storage.from(bucket).upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
+      const { error: uploadError } = await supabaseClient.storage.from(bucket).upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
       if (uploadError) throw uploadError;
       imagePath = path;
     }
@@ -145,10 +145,10 @@ itemForm.addEventListener("submit", async (event) => {
       published: $("item-published").checked
     };
     const result = id
-      ? await supabase.from("portfolio_items").update(record).eq("id", id)
-      : await supabase.from("portfolio_items").insert(record);
+      ? await supabaseClient.from("portfolio_items").update(record).eq("id", id)
+      : await supabaseClient.from("portfolio_items").insert(record);
     if (result.error) throw result.error;
-    if (file && existing?.image_path && existing.image_path !== imagePath) await supabase.storage.from(bucket).remove([existing.image_path]);
+    if (file && existing?.image_path && existing.image_path !== imagePath) await supabaseClient.storage.from(bucket).remove([existing.image_path]);
     resetForm();
     message("save-message", "Trabalho salvo com sucesso.");
     await loadItems();
@@ -161,7 +161,7 @@ itemForm.addEventListener("submit", async (event) => {
 $("reset-button").addEventListener("click", resetForm);
 $("refresh-button").addEventListener("click", loadItems);
 $("logout-button").addEventListener("click", async () => {
-  await supabase.auth.signOut();
+  await supabaseClient.auth.signOut();
   dashboard.hidden = true;
   loginPanel.hidden = false;
   loginForm.reset();
@@ -169,9 +169,9 @@ $("logout-button").addEventListener("click", async () => {
 });
 $("year").textContent = new Date().getFullYear();
 (async () => {
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await supabaseClient.auth.getSession();
   if (!session) return;
-  const { data: allowed, error } = await supabase.rpc("is_portfolio_admin");
+  const { data: allowed, error } = await supabaseClient.rpc("is_portfolio_admin");
   if (!error && allowed === true) await showDashboard(session.user);
-  else await supabase.auth.signOut();
+  else await supabaseClient.auth.signOut();
 })();
