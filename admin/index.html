@@ -68,6 +68,27 @@
           <div class="admin-actions"><button class="button button-primary" id="save-button" type="submit">Salvar trabalho</button><p class="form-message" id="save-message" role="status"></p></div>
         </form>
       </section>
+      <section class="admin-panel resource-manager" id="resource-manager" hidden>
+        <div class="admin-panel-heading"><div><p class="eyebrow">MATERIAIS DO PROJETO</p><h2>Arquivos e links</h2></div><span class="resource-project-label" id="resource-project-label"></span></div>
+        <p>Adicione imagens, PDFs e links relacionados a este trabalho. Os arquivos aceitos têm limite de 25 MB.</p>
+        <form id="resource-file-form">
+          <label for="resource-files">Imagens e documentos (PNG, JPG, WebP ou PDF)</label>
+          <input id="resource-files" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple required>
+          <button class="button button-primary" type="submit" id="resource-upload-button">Enviar arquivos</button>
+          <p class="form-message" id="resource-file-message" role="status"></p>
+        </form>
+        <div class="resource-link-divider"></div>
+        <form id="resource-link-form">
+          <label for="resource-link-title">Título do link</label>
+          <input id="resource-link-title" type="text" maxlength="100" placeholder="Ex.: Publicação no Instagram" required>
+          <label for="resource-link-url">Endereço (URL)</label>
+          <input id="resource-link-url" type="url" placeholder="https://..." required>
+          <button class="button button-primary" type="submit">Adicionar link</button>
+          <p class="form-message" id="resource-link-message" role="status"></p>
+        </form>
+        <div class="resource-list-heading"><h3>Materiais adicionados</h3><button class="admin-reset" id="resource-refresh" type="button">Atualizar</button></div>
+        <div id="resource-list" class="resource-list"><p class="admin-empty">Salve um trabalho para gerenciar os materiais.</p></div>
+      </section>
       <section class="admin-panel admin-list-panel">
         <div class="admin-panel-heading"><div><p class="eyebrow">BIBLIOTECA</p><h2>Trabalhos cadastrados</h2></div><button class="admin-reset" id="refresh-button" type="button">Atualizar</button></div>
         <div id="items-list" class="admin-items-list"><p>Carregando...</p></div>
