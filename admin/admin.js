@@ -8,12 +8,17 @@ const dashboard = $("dashboard");
 const loginForm = $("login-form");
 const itemForm = $("item-form");
 let currentItems = [];
+let currentResources = [];
 
 function message(id, text) { $(id).textContent = text || ""; }
 function imageUrl(path) {
   if (!path) return "";
   return supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
+function safeFileName(name) {
+  return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9._-]/g, "-");
+}
+function currentItemId() { return $("item-id").value; }
 function resetForm() {
   itemForm.reset();
   $("item-id").value = "";
@@ -21,6 +26,7 @@ function resetForm() {
   $("item-published").checked = true;
   $("form-title").textContent = "Adicionar trabalho";
   $("save-button").textContent = "Salvar trabalho";
+  $("resource-manager").hidden = true;
   message("save-message", "");
 }
 async function showDashboard(user) {
@@ -84,7 +90,10 @@ function editItem(id) {
   $("item-published").checked = item.published;
   $("form-title").textContent = "Editar trabalho";
   $("save-button").textContent = "Salvar alterações";
-  message("save-message", "Imagem atual mantida se nenhum novo arquivo for selecionado.");
+  $("resource-manager").hidden = false;
+  $("resource-project-label").textContent = item.title;
+  message("save-message", "Imagem de capa atual mantida se nenhum novo arquivo for selecionado.");
+  loadResources();
   window.scrollTo({ top: itemForm.getBoundingClientRect().top + window.scrollY - 30, behavior: "smooth" });
 }
 async function togglePublished(item) {
@@ -93,11 +102,71 @@ async function togglePublished(item) {
   else await loadItems();
 }
 async function deleteItem(item) {
-  if (!confirm("Excluir o trabalho “" + item.title + "”?")) return;
+  if (!confirm("Excluir o trabalho “" + item.title + "” e todos os materiais associados?")) return;
+  const { data: resources } = await supabaseClient.from("portfolio_item_resources").select("file_path").eq("portfolio_item_id", item.id);
   const { error } = await supabaseClient.from("portfolio_items").delete().eq("id", item.id);
   if (error) { alert("Não foi possível excluir: " + error.message); return; }
-  if (item.image_path) await supabaseClient.storage.from(bucket).remove([item.image_path]);
+  const paths = (resources || []).map((r) => r.file_path).filter(Boolean);
+  if (item.image_path) paths.push(item.image_path);
+  if (paths.length) await supabaseClient.storage.from(bucket).remove(paths);
+  if (currentItemId() === item.id) resetForm();
   await loadItems();
+}
+async function loadResources() {
+  const itemId = currentItemId();
+  if (!itemId) return;
+  $("resource-list").innerHTML = "<p>Carregando materiais...</p>";
+  const { data, error } = await supabaseClient.from("portfolio_item_resources").select("*").eq("portfolio_item_id", itemId).order("sort_order", { ascending: true }).order("created_at", { ascending: true });
+  if (error) { $("resource-list").textContent = "Erro ao carregar materiais: " + error.message; return; }
+  currentResources = data || [];
+  if (!currentResources.length) {
+    $("resource-list").innerHTML = '<p class="admin-empty">Nenhum arquivo ou link adicionado a este trabalho.</p>';
+    return;
+  }
+  $("resource-list").replaceChildren(...currentResources.map((resource, index) => {
+    const row = document.createElement("div");
+    row.className = "resource-row";
+    const icon = document.createElement("span");
+    icon.className = "resource-icon";
+    icon.textContent = resource.resource_type === "image" ? "IMG" : resource.resource_type === "document" ? "PDF" : "LINK";
+    const info = document.createElement("div");
+    info.className = "resource-info";
+    const title = document.createElement("strong");
+    title.textContent = resource.title;
+    const sub = document.createElement("small");
+    sub.textContent = resource.resource_type === "link" ? resource.external_url : resource.file_path;
+    info.append(title, sub);
+    const actions = document.createElement("div");
+    actions.className = "resource-row-actions";
+    const up = document.createElement("button");
+    up.type = "button"; up.textContent = "↑"; up.title = "Mover para cima"; up.disabled = index === 0;
+    up.addEventListener("click", () => moveResource(index, -1));
+    const down = document.createElement("button");
+    down.type = "button"; down.textContent = "↓"; down.title = "Mover para baixo"; down.disabled = index === currentResources.length - 1;
+    down.addEventListener("click", () => moveResource(index, 1));
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "delete"; del.textContent = "Excluir";
+    del.addEventListener("click", () => deleteResource(resource));
+    actions.append(up, down, del);
+    row.append(icon, info, actions);
+    return row;
+  }));
+}
+async function moveResource(index, direction) {
+  const target = index + direction;
+  if (target < 0 || target >= currentResources.length) return;
+  const first = currentResources[index], second = currentResources[target];
+  const { error: e1 } = await supabaseClient.from("portfolio_item_resources").update({ sort_order: target }).eq("id", first.id);
+  const { error: e2 } = await supabaseClient.from("portfolio_item_resources").update({ sort_order: index }).eq("id", second.id);
+  if (e1 || e2) alert("Não foi possível reorganizar os materiais.");
+  await loadResources();
+}
+async function deleteResource(resource) {
+  if (!confirm("Excluir “" + resource.title + "”?")) return;
+  const { error } = await supabaseClient.from("portfolio_item_resources").delete().eq("id", resource.id);
+  if (error) { alert("Não foi possível excluir: " + error.message); return; }
+  if (resource.file_path) await supabaseClient.storage.from(bucket).remove([resource.file_path]);
+  await loadResources();
 }
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -122,15 +191,14 @@ itemForm.addEventListener("submit", async (event) => {
   button.disabled = true;
   message("save-message", "Salvando...");
   try {
-    const id = $("item-id").value;
+    const id = currentItemId();
     const existing = currentItems.find((item) => item.id === id);
     let imagePath = existing?.image_path || null;
     const file = $("item-image").files[0];
     if (file) {
-      if (file.size > 10 * 1024 * 1024) throw new Error("A imagem ultrapassa o limite de 10 MB.");
-      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Formato não permitido. Use PNG, JPG ou WebP.");
-      const safeName = file.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9._-]/g, "-");
-      const path = Date.now() + "-" + safeName;
+      if (file.size > 10 * 1024 * 1024) throw new Error("A imagem de capa ultrapassa o limite de 10 MB.");
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Formato de capa não permitido. Use PNG, JPG ou WebP.");
+      const path = Date.now() + "-" + safeFileName(file.name);
       const { error: uploadError } = await supabaseClient.storage.from(bucket).upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
       if (uploadError) throw uploadError;
       imagePath = path;
@@ -145,21 +213,83 @@ itemForm.addEventListener("submit", async (event) => {
       published: $("item-published").checked
     };
     const result = id
-      ? await supabaseClient.from("portfolio_items").update(record).eq("id", id)
-      : await supabaseClient.from("portfolio_items").insert(record);
+      ? await supabaseClient.from("portfolio_items").update(record).eq("id", id).select().single()
+      : await supabaseClient.from("portfolio_items").insert(record).select().single();
     if (result.error) throw result.error;
     if (file && existing?.image_path && existing.image_path !== imagePath) await supabaseClient.storage.from(bucket).remove([existing.image_path]);
-    resetForm();
-    message("save-message", "Trabalho salvo com sucesso.");
+    $("item-id").value = result.data.id;
+    $("resource-manager").hidden = false;
+    $("resource-project-label").textContent = result.data.title;
+    $("form-title").textContent = "Editar trabalho";
+    $("save-button").textContent = "Salvar alterações";
+    message("save-message", "Trabalho salvo. Agora você pode adicionar arquivos e links.");
     await loadItems();
+    await loadResources();
   } catch (error) {
     message("save-message", "Erro ao salvar: " + (error.message || "tente novamente."));
   } finally {
     button.disabled = false;
   }
 });
+$("resource-file-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const itemId = currentItemId();
+  const files = Array.from($("resource-files").files || []);
+  if (!itemId || !files.length) return;
+  const button = $("resource-upload-button");
+  button.disabled = true;
+  message("resource-file-message", "Enviando arquivos...");
+  try {
+    for (const file of files) {
+      if (file.size > 25 * 1024 * 1024) throw new Error(file.name + " ultrapassa 25 MB.");
+      const isImage = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
+      if (!isImage && file.type !== "application/pdf") throw new Error("Formato não permitido: " + file.name + ". Use imagens ou PDF.");
+      const path = Date.now() + "-" + Math.random().toString(36).slice(2, 7) + "-" + safeFileName(file.name);
+      const { error: uploadError } = await supabaseClient.storage.from(bucket).upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
+      if (uploadError) throw uploadError;
+      const { error: insertError } = await supabaseClient.from("portfolio_item_resources").insert({
+        portfolio_item_id: itemId,
+        resource_type: isImage ? "image" : "document",
+        title: file.name,
+        file_path: path,
+        mime_type: file.type,
+        sort_order: currentResources.length
+      });
+      if (insertError) {
+        await supabaseClient.storage.from(bucket).remove([path]);
+        throw insertError;
+      }
+    }
+    $("resource-file-form").reset();
+    message("resource-file-message", "Arquivos adicionados com sucesso.");
+    await loadResources();
+  } catch (error) {
+    message("resource-file-message", "Erro ao enviar: " + (error.message || "tente novamente."));
+  } finally {
+    button.disabled = false;
+  }
+});
+$("resource-link-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const rawUrl = $("resource-link-url").value.trim();
+  let url;
+  try { url = new URL(rawUrl); } catch { message("resource-link-message", "Informe um endereço válido."); return; }
+  if (!["http:", "https:"].includes(url.protocol)) { message("resource-link-message", "Use um link HTTP ou HTTPS."); return; }
+  const { error } = await supabaseClient.from("portfolio_item_resources").insert({
+    portfolio_item_id: currentItemId(),
+    resource_type: "link",
+    title: $("resource-link-title").value.trim(),
+    external_url: url.href,
+    sort_order: currentResources.length
+  });
+  if (error) { message("resource-link-message", "Erro ao adicionar link: " + error.message); return; }
+  $("resource-link-form").reset();
+  message("resource-link-message", "Link adicionado.");
+  await loadResources();
+});
 $("reset-button").addEventListener("click", resetForm);
 $("refresh-button").addEventListener("click", loadItems);
+$("resource-refresh").addEventListener("click", loadResources);
 $("logout-button").addEventListener("click", async () => {
   await supabaseClient.auth.signOut();
   dashboard.hidden = true;
