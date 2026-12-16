@@ -19,3 +19,5 @@ body.admin-body{background:#f0f1ef;min-height:100vh}.admin-header{position:stati
 .visit-project-option{display:flex;align-items:center;gap:10px;margin:14px 0 4px!important}
 .visit-project-option input{accent-color:#101c30}
 .visit-project-url{display:grid;gap:10px}
+
+.admin-item-type{display:inline-block;font-size:9px;letter-spacing:1.2px;font-weight:800;color:#8a7044;margin:0 0 5px}
