@@ -15,3 +15,7 @@ body.admin-body{background:#f0f1ef;min-height:100vh}.admin-header{position:stati
 .resource-row-actions button{border:1px solid #dce0e4;background:#fff;border-radius:3px;padding:7px 9px;font-size:11px;cursor:pointer}
 .resource-row-actions button:disabled{opacity:.35;cursor:not-allowed}
 .resource-row-actions .delete{color:#9b3e3e}
+
+.visit-project-option{display:flex;align-items:center;gap:10px;margin:14px 0 4px!important}
+.visit-project-option input{accent-color:#101c30}
+.visit-project-url{display:grid;gap:10px}
