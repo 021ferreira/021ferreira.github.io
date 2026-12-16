@@ -138,6 +138,9 @@ async function loadResources() {
     info.append(title, sub);
     const actions = document.createElement("div");
     actions.className = "resource-row-actions";
+    const edit = document.createElement("button");
+    edit.type = "button"; edit.textContent = "Editar"; edit.title = "Editar título ou endereço";
+    edit.addEventListener("click", () => editResource(resource));
     const up = document.createElement("button");
     up.type = "button"; up.textContent = "↑"; up.title = "Mover para cima"; up.disabled = index === 0;
     up.addEventListener("click", () => moveResource(index, -1));
@@ -147,10 +150,28 @@ async function loadResources() {
     const del = document.createElement("button");
     del.type = "button"; del.className = "delete"; del.textContent = "Excluir";
     del.addEventListener("click", () => deleteResource(resource));
-    actions.append(up, down, del);
+    actions.append(edit, up, down, del);
     row.append(icon, info, actions);
     return row;
   }));
+}
+async function editResource(resource) {
+  const title = prompt("Nome deste material:", resource.title);
+  if (title === null) return;
+  const trimmedTitle = title.trim();
+  if (!trimmedTitle) { alert("O título não pode ficar vazio."); return; }
+  const changes = { title: trimmedTitle };
+  if (resource.resource_type === "link") {
+    const rawUrl = prompt("Endereço do link:", resource.external_url);
+    if (rawUrl === null) return;
+    let url;
+    try { url = new URL(rawUrl.trim()); } catch { alert("Informe um endereço válido."); return; }
+    if (!["http:", "https:"].includes(url.protocol)) { alert("Use um link HTTP ou HTTPS."); return; }
+    changes.external_url = url.href;
+  }
+  const { error } = await supabaseClient.from("portfolio_item_resources").update(changes).eq("id", resource.id);
+  if (error) { alert("Não foi possível editar: " + error.message); return; }
+  await loadResources();
 }
 async function moveResource(index, direction) {
   const target = index + direction;
