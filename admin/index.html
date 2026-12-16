@@ -60,8 +60,11 @@
             <div><label for="item-category">Categoria</label><select id="item-category"><option>Design & Branding</option><option>Design gráfico</option><option>Comunicação</option><option>Marketing</option><option>Gestão & Projetos</option><option>Tecnologia</option><option>Relações Internacionais</option><option>Outro</option></select></div>
             <div><label for="item-order">Ordem de exibição</label><input id="item-order" type="number" value="0" min="0" step="1"></div>
           </div>
-          <label for="item-url">Link do trabalho (opcional)</label>
-          <input id="item-url" type="url" placeholder="https://...">
+          <label class="visit-project-option"><input id="item-show-url" type="checkbox"> Adicionar botão “Visitar projeto” na página</label>
+          <div id="item-url-field" class="visit-project-url" hidden>
+            <label for="item-url">Link para abrir ao clicar no botão</label>
+            <input id="item-url" type="url" placeholder="https://...">
+          </div>
           <label for="item-image">Imagem de apresentação</label>
           <input id="item-image" type="file" accept="image/png,image/jpeg,image/webp">
           <small class="admin-hint">PNG, JPG ou WebP · até 10 MB. Se estiver editando, deixe vazio para manter a imagem atual.</small>
