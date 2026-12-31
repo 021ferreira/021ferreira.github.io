@@ -90,3 +90,24 @@ body.modal-open{overflow:hidden}
 .project-card-link{color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
 .project-card-link:hover{background:#fafaf8;border-color:var(--gold)}
 .project-card-link .project-status{font-weight:700;color:#8a7044}
+
+
+/* Hero: retrato pessoal e redes sociais */
+.hero{grid-template-columns:minmax(0,1fr) minmax(230px,320px);column-gap:8%}
+.hero-aside.hero-portrait{width:100%;justify-self:end;display:flex;flex-direction:column;align-items:center;border:0;padding:0}
+.portrait-frame{position:relative;width:min(100%,300px);aspect-ratio:4/5;overflow:hidden;background:linear-gradient(145deg,#203451,#0b1423);border:1px solid rgba(197,166,106,.55);box-shadow:18px 18px 0 rgba(197,166,106,.10)}
+.portrait-frame:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.16);z-index:1;pointer-events:none}
+.portrait-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.82) contrast(1.04)}
+.portrait-caption{align-self:flex-start;margin:20px 0 0 10px;color:#c5a66a;font-size:9px;font-weight:700;letter-spacing:2px}
+.hero-portrait .aside-index{align-self:flex-start;margin:12px 0 0 10px}
+.hero-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-socials a{display:inline-flex;align-items:center;gap:12px;padding:10px 13px;border:1px solid #43516a;color:#e2e6ec;font-size:10px;font-weight:600;transition:border-color .2s,color .2s,transform .2s}
+.hero-socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-socials a span{color:var(--gold)}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;row-gap:38px}
+  .hero-aside.hero-portrait{justify-self:start;align-items:flex-start;width:min(58%,230px);margin:0 0 8px}
+  .portrait-frame{width:100%;aspect-ratio:4/5}
+  .portrait-caption,.hero-portrait .aside-index{margin-left:0}
+  .hero-socials{margin-top:24px}
+}
