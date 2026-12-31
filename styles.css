@@ -200,3 +200,101 @@ body{background:var(--paper);color:var(--ink)}
 .contact-links .button{width:48px;height:48px;min-width:48px;padding:12px;border:1px solid rgba(255,255,255,.28);background:transparent}
 .contact-links .button img{display:block;width:20px;height:20px;object-fit:contain}
 .contact-links .button:hover{background:rgba(255,255,255,.1)}
+
+
+/* Editorial typography, technical grid and larger portrait */
+:root{
+  --display-font:"Playfair Display",Georgia,serif;
+  --grid-line:rgba(185,154,96,.12);
+}
+.hero h1,
+.contact-content h2,
+.section h2,
+.work-meta h3,
+.field-card h3,
+.gallery-heading h3,
+.project-main h3,
+.skill-group h3{
+  font-family:var(--display-font);
+  font-weight:600;
+  letter-spacing:-.045em;
+}
+.hero h1{
+  font-size:clamp(54px,6.8vw,92px);
+  line-height:.99;
+  max-width:760px;
+}
+.section h2{line-height:1.12}
+.hero{
+  grid-template-columns:minmax(0,1fr) minmax(330px, min(34vw,440px));
+  column-gap:clamp(42px,7vw,110px);
+  background-color:#111b2b;
+  background-image:
+    linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px),
+    radial-gradient(circle at 77% 46%, transparent 0 145px, rgba(185,154,96,.12) 146px 147px, transparent 148px),
+    radial-gradient(circle at 77% 46%, transparent 0 290px, rgba(185,154,96,.08) 291px 292px, transparent 293px);
+  background-size:56px 56px,56px 56px,auto,auto;
+  background-position:center center;
+}
+.hero-aside.hero-portrait{
+  width:100%;
+  max-width:440px;
+}
+.portrait-frame{
+  width:100%;
+  max-width:440px;
+  aspect-ratio:4/5;
+  box-shadow:16px 16px 0 rgba(185,154,96,.14);
+}
+.portrait-frame img{object-position:center 35%}
+.hero-socials a[aria-label="LinkedIn"] img{
+  width:22px;height:22px;
+}
+.section:not(.hero){
+  background-image:
+    linear-gradient(rgba(32,40,51,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(32,40,51,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  background-position:center top;
+}
+.fields-section,.skills-section{
+  background-color:#f0f1ef;
+}
+.work-section,.projects-section,.about-section{
+  background-color:#f7f6f2;
+}
+.contact-section{
+  background-color:#111b2b;
+  background-image:
+    linear-gradient(rgba(185,154,96,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(185,154,96,.10) 1px,transparent 1px),
+    radial-gradient(circle at 82% 70%,transparent 0 170px,rgba(185,154,96,.12) 171px 172px,transparent 173px);
+  background-size:56px 56px,56px 56px,auto;
+}
+.work-art{position:relative}
+.work-art:after{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid rgba(185,154,96,.22);
+  pointer-events:none;
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(260px,34vw);column-gap:38px}
+  .hero-aside.hero-portrait{max-width:360px}
+  .portrait-frame{max-width:360px}
+}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;row-gap:40px}
+  .hero-aside.hero-portrait{
+    display:flex;
+    width:min(78%,320px);
+    max-width:320px;
+    justify-self:start;
+    margin-top:4px;
+  }
+  .portrait-frame{max-width:320px}
+  .hero h1{font-size:clamp(48px,12vw,70px)}
+  .section:not(.hero){background-size:36px 36px}
+}
