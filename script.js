@@ -7,12 +7,12 @@ async function loadPortfolioGallery(){
   if(!works||!projects||!window.supabase||!window.PORTFOLIO_SUPABASE_CONFIG)return;
   const client=window.supabase.createClient(window.PORTFOLIO_SUPABASE_CONFIG.url,window.PORTFOLIO_SUPABASE_CONFIG.publishableKey);
   const {data,error}=await client.from("portfolio_items").select("id,title,description,category,image_path,item_type,sort_order").eq("published",true).order("sort_order",{ascending:true}).order("created_at",{ascending:false});
-  if(error){works.textContent="Não foi possível carregar os trabalhos.";projects.textContent="Não foi possível carregar os projetos.";return;}
+  if(error){works.textContent="Falha ao carregar os trabalhos. Atualize a página.";projects.textContent="Falha ao carregar os projetos. Atualize a página.";return;}
   const items=data||[];
   const makeImage=(item)=>item.image_path?client.storage.from("portfolio-media").getPublicUrl(item.image_path).data.publicUrl:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='100%25' height='100%25' fill='%23101c30'/%3E%3Ctext x='50%25' y='54%25' fill='%23c5a66a' font-size='64' text-anchor='middle' font-family='Arial'%3EBF%3C/text%3E%3C/svg%3E";
   const workItems=items.filter(item=>(item.item_type||"work")==="work");
   const projectItems=items.filter(item=>item.item_type==="project");
-  if(!workItems.length)works.textContent="Novos trabalhos serão publicados aqui em breve.";
+  if(!workItems.length)works.textContent="Ainda não há trabalhos publicados.";
   else works.replaceChildren(...workItems.map(item=>{
     const card=document.createElement("a");card.className="gallery-card";card.href="trabalho.html?id="+encodeURIComponent(item.id);
     const img=document.createElement("img");img.loading="lazy";img.alt=item.title;img.src=makeImage(item);
@@ -23,7 +23,7 @@ async function loadPortfolioGallery(){
     const open=document.createElement("strong");open.className="gallery-open";open.textContent=currentLanguage==="pt"?"Ver trabalho ↗":"View work ↗";
     content.append(category,title,desc,open);card.append(img,content);return card;
   }));
-  if(!projectItems.length)projects.textContent="Novos projetos serão publicados aqui em breve.";
+  if(!projectItems.length)projects.textContent="Ainda não há projetos publicados.";
   else projects.replaceChildren(...projectItems.map((item,index)=>{
     const card=document.createElement("a");card.className="project-card project-card-link";card.href="trabalho.html?id="+encodeURIComponent(item.id);
     const number=document.createElement("span");number.className="project-number";number.textContent=String(index+1).padStart(2,"0")+" / PROJECT";
