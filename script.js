@@ -20,7 +20,7 @@ async function loadPortfolioGallery(){
     const category=document.createElement("span");category.textContent=item.category||"Trabalho";
     const title=document.createElement("h4");title.textContent=item.title;
     const desc=document.createElement("p");desc.textContent=item.description||"";
-    const open=document.createElement("strong");open.className="gallery-open";open.textContent=currentLanguage==="pt"?"Ver trabalho ↗":"View work ↗";
+    const open=document.createElement("strong");open.className="gallery-open";open.textContent=currentLanguage==="pt"?"Ver trabalho ":"View work ";
     content.append(category,title,desc,open);card.append(img,content);return card;
   }));
   if(!projectItems.length)projects.textContent="Ainda não há projetos publicados.";
@@ -32,7 +32,7 @@ async function loadPortfolioGallery(){
     const desc=document.createElement("p");desc.textContent=item.description||"";
     const tags=document.createElement("div");tags.className="tags";const tag=document.createElement("span");tag.textContent=item.category||"Projeto";tags.append(tag);
     main.append(title,desc,tags);
-    const status=document.createElement("span");status.className="project-status";status.textContent=currentLanguage==="pt"?"Ver projeto ↗":"View project ↗";
+    const status=document.createElement("span");status.className="project-status";status.textContent=currentLanguage==="pt"?"Ver projeto ":"View project ";
     card.append(number,main,status);return card;
   }));
 }
